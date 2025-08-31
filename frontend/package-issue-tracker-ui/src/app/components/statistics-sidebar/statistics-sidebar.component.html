@@ -1,0 +1,59 @@
+<div class="statistics-sidebar">
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="24"></mat-spinner>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <mat-icon>error</mat-icon>
+  </div>
+
+  <div *ngIf="statistics && !loading" class="sidebar-content">
+    <mat-card class="stat-card total">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>inbox</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ statistics.totalIssues }}</h3>
+          <p>Total Issues</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card open">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>error_outline</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ statistics.openIssues }}</h3>
+          <p>Open Issues</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card in-progress">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>pending</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ statistics.inProgressIssues }}</h3>
+          <p>In Progress</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card resolved">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ statistics.resolvedIssues }}</h3>
+          <p>Resolved</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

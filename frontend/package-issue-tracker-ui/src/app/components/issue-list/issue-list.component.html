@@ -1,0 +1,133 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Package Issue Tracker</mat-card-title>
+      <mat-card-subtitle>Manage and track package delivery issues</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="showCreateForm()">
+          <mat-icon>add</mat-icon>
+          Add New Issue
+        </button>
+      </div>
+
+      <!-- Issue Form -->
+      <div *ngIf="showForm" class="form-container">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ isEditing ? 'Edit Issue' : 'Create New Issue' }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <form [formGroup]="issueForm" (ngSubmit)="onSubmit()">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Tracking ID</mat-label>
+                <input matInput formControlName="trackingId" placeholder="Enter tracking ID">
+                <mat-error *ngIf="issueForm.get('trackingId')?.hasError('required')">
+                  Tracking ID is required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Description</mat-label>
+                <textarea matInput formControlName="description" rows="3" placeholder="Describe the issue"></textarea>
+                <mat-error *ngIf="issueForm.get('description')?.hasError('required')">
+                  Description is required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Status</mat-label>
+                <mat-select formControlName="status">
+                  <mat-option value="Open">Open</mat-option>
+                  <mat-option value="In Progress">In Progress</mat-option>
+                  <mat-option value="Resolved">Resolved</mat-option>
+                </mat-select>
+                <mat-error *ngIf="issueForm.get('status')?.hasError('required')">
+                  Status is required
+                </mat-error>
+              </mat-form-field>
+
+              <div class="form-actions">
+                <button mat-button type="button" (click)="cancelForm()">Cancel</button>
+                <button mat-raised-button color="primary" type="submit" [disabled]="!issueForm.valid">
+                  {{ isEditing ? 'Update' : 'Create' }}
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Issues Table -->
+      <div class="table-container">
+        <table mat-table [dataSource]="issues" class="mat-elevation-z8">
+          <!-- Tracking ID Column -->
+          <ng-container matColumnDef="trackingId">
+            <th mat-header-cell *matHeaderCellDef>Tracking ID</th>
+            <td mat-cell *matCellDef="let issue">{{ issue.trackingId }}</td>
+          </ng-container>
+
+          <!-- Description Column -->
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let issue">
+              <div class="description-cell">
+                <div class="description-text">{{ issue.description }}</div>
+                <div *ngIf="issue.aiSuggestion" class="ai-suggestion">
+                  <strong>AI Suggestion:</strong> {{ issue.aiSuggestion }}
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let issue">
+              <mat-chip [color]="getStatusColor(issue.status)" selected>
+                {{ issue.status }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Created At Column -->
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>Created</th>
+            <td mat-cell *matCellDef="let issue">
+              {{ issue.createdAt | date:'short' }}
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let issue">
+              <button mat-icon-button color="primary" (click)="getAiSuggestion(issue)" 
+                      matTooltip="Get AI Suggestion">
+                <mat-icon>psychology</mat-icon>
+              </button>
+              <button mat-icon-button color="accent" (click)="showEditForm(issue)" 
+                      matTooltip="Edit Issue">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteIssue(issue.id!)" 
+                      matTooltip="Delete Issue">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="issues.length === 0" class="no-data">
+          <mat-icon>inbox</mat-icon>
+          <p>No issues found. Create your first issue to get started!</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

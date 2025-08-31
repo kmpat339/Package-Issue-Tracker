@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  backend-v3:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "7003:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+    volumes:
+      - package-issues-data-v3:/app
+    networks:
+      - app-network-v3
+
+  frontend-v3:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile-v3
+    ports:
+      - "4202:80"
+    depends_on:
+      - backend-v3
+    networks:
+      - app-network-v3
+
+networks:
+  app-network-v3:
+    driver: bridge
+
+volumes:
+  package-issues-data-v3:
