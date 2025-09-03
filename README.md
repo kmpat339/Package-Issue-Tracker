@@ -6,6 +6,8 @@ A full-stack UPS package issue tracking application that logs package delivery p
 ![Angular](https://img.shields.io/badge/Angular-17-DD0031?style=for-the-badge&logo=angular)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
+![WebPic](./images/web_pic.jpeg)
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -19,9 +21,9 @@ docker compose up --build
 ```
 
 ### Access the Application
-- **Frontend**: http://localhost:4200
-- **Backend API**: http://localhost:7001
-- **Swagger**: http://localhost:7001/swagger
+- **Frontend**: http://localhost:4201
+- **Backend API**: http://localhost:7002
+- **Swagger**: http://localhost:7002/swagger
 
 ## 🏗️ Tech Stack
 
@@ -64,10 +66,12 @@ package-issue-tracker/
 └── README.md
 ```
 
-## 🐳 Docker Versions
+## 🐳 Docker Configuration
 
-- **Version 1**: `docker compose up --build` (Ports: 4200, 7001)
-- **Version 2**: `docker compose -f docker-compose-v2.yml up --build` (Ports: 4201, 7002)
+The application runs on:
+- **Frontend**: http://localhost:4201
+- **Backend**: http://localhost:7002
+- **Command**: `docker compose up --build`
 
 ## 📝 License
 
